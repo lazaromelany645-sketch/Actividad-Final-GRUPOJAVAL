@@ -1,0 +1,10 @@
+const router = require('express').Router();
+const c = require('../controllers/procesosController');
+router.get('/', c.listar);
+router.get('/:id', c.buscar);
+router.post('/', c.registrar);
+router.put('/:id', c.actualizar);
+router.patch('/:id/activar', c.activar);
+router.patch('/:id/finalizar', c.finalizar);
+router.delete('/:id', c.eliminar);
+module.exports = router;

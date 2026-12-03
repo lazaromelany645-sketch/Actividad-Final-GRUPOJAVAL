@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   GRUPOJAVAL | Elecciones internas
+  </title>
+  <link href="/css/styles.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <aside class="sidebar">
+   <div class="brand">
+    <span class="brand-mark">
+     G
+    </span>
+    <div>
+     <strong>
+      GRUPOJAVAL
+     </strong>
+     <small>
+      Portal electoral
+     </small>
+    </div>
+   </div>
+   <nav>
+    <button class="nav-link active" data-page="inicio">
+     ⌂
+     <span>
+      Inicio
+     </span>
+    </button>
+    <button class="nav-link" data-page="personas">
+     ♙
+     <span>
+      Trabajadores
+     </span>
+    </button>
+    <button class="nav-link" data-page="procesos">
+     ▤
+     <span>
+      Procesos
+     </span>
+    </button>
+    <button class="nav-link" data-page="equipos">
+     ⚑
+     <span>
+      Equipos y propuestas
+     </span>
+    </button>
+    <button class="nav-link" data-page="votar">
+     &checkmark;
+     <span>
+      Votaci&oacute;n
+     </span>
+    </button>
+    <button class="nav-link" data-page="resultados">
+     ▥
+     <span>
+      Resultados
+     </span>
+    </button>
+   </nav>
+   <div class="sidebar-foot">
+    Sistema de elecciones
+    <br/>
+    internas &middot; 2026
+   </div>
+  </aside>
+  <main class="main">
+   <header class="topbar">
+    <div>
+     <p class="eyebrow">
+      SISTEMA DE GESTI&Oacute;N ELECTORAL
+     </p>
+     <h1 id="page-title">
+      Panel principal
+     </h1>
+    </div>
+    <span class="user-chip">
+     Administrador
+    </span>
+   </header>
+   <div class="alert hidden" id="alert">
+   </div>
+   <section class="page active" id="page-inicio">
+    <div class="welcome">
+     <div>
+      <p class="eyebrow light">
+       BIENVENIDO A GRUPOJAVAL
+      </p>
+      <h2>
+       Participaci&oacute;n que construye
+       <br/>
+       un mejor lugar de trabajo.
+      </h2>
+      <p>
+       Administra procesos, registra trabajadores y consulta los resultados electorales.
+      </p>
+     </div>
+     <div class="welcome-symbol">
+      GJ
+     </div>
+    </div>
+    <div class="stats">
+     <article class="stat-card">
+      <span>
+       Trabajadores activos
+      </span>
+      <strong id="stat-personas">
+       &mdash;
+      </strong>
+      <small>
+       Registro de personal
+      </small>
+     </article>
+     <article class="stat-card">
+      <span>
+       Procesos electorales
+      </span>
+      <strong id="stat-procesos">
+       &mdash;
+      </strong>
+      <small>
+       Procesos registrados
+      </small>
+     </article>
+     <article class="stat-card">
+      <span>
+       Votos registrados
+      </span>
+      <strong id="stat-votos">
+       &mdash;
+      </strong>
+      <small>
+       Participaciones contabilizadas
+      </small>
+     </article>
+    </div>
+    <div class="section-heading">
+     <div>
+      <p class="eyebrow">
+       SEGUIMIENTO
+      </p>
+      <h2>
+       Procesos electorales
+      </h2>
+     </div>
+     <button class="btn btn-primary" data-go="procesos">
+      Administrar procesos
+     </button>
+    </div>
+    <div class="process-grid" id="home-processes">
+    </div>
+   </section>
+   <section class="page" id="page-personas">
+    <div class="section-heading">
+     <div>
+      <p class="eyebrow">
+       GESTI&Oacute;N DEL PERSONAL
+      </p>
+      <h2>
+       Trabajadores
+      </h2>
+      <p class="muted">
+       Registra y administra a los trabajadores habilitados para participar.
+      </p>
+     </div>
+    </div>
+    <form class="form-card" id="persona-form">
+     <input id="persona-id" type="hidden"/>
+     <h3 id="persona-form-title">
+      Registrar trabajador
+     </h3>
+     <div class="form-grid">
+      <label>
+       DNI
+       <input id="persona-dni" maxlength="8" pattern="[0-9]{8}" placeholder="8 d&iacute;gitos" required=""/>
+      </label>
+      <label>
+       Apellidos
+       <input id="persona-apellidos" required=""/>
+      </label>
+      <label>
+       Nombres
+       <input id="persona-nombres" required=""/>
+      </label>
+      <label>
+       G&eacute;nero
+       <select id="persona-genero" required="">
+        <option value="">
+         Seleccionar
+        </option>
+        <option>
+         Femenino
+        </option>
+        <option>
+         Masculino
+        </option>
+        <option>
+         Otro
+        </option>
+       </select>
+      </label>
+      <label>
+       Fecha de nacimiento
+       <input id="persona-fecha" required="" type="date"/>
+      </label>
+      <label>
+       Tipo de contrato
+       <select id="persona-contrato" required="">
+        <option value="">
+         Seleccionar
+        </option>
+        <option>
+         Directo
+        </option>
+        <option>
+         Tercero
+        </option>
+       </select>
+      </label>
+     </div>
+     <div class="form-actions">
+      <button class="btn btn-primary">
+       Guardar trabajador
+      </button>
+      <button class="btn btn-secondary" id="persona-cancel" type="button">
+       Limpiar
+      </button>
+     </div>
+    </form>
+    <div class="table-card">
+     <div class="table-title">
+      <h3>
+       Listado de trabajadores
+      </h3>
+      <input id="persona-search" placeholder="Buscar por DNI o nombre..."/>
+     </div>
+     <div class="table-wrap">
+      <table>
+       <thead>
+        <tr>
+         <th>
+          ID
+         </th>
+         <th>
+          DNI
+         </th>
+         <th>
+          Apellidos y nombres
+         </th>
+         <th>
+          G&eacute;nero
+         </th>
+         <th>
+          Contrato
+         </th>
+         <th>
+          Estado
+         </th>
+         <th>
+          Acciones
+         </th>
+        </tr>
+       </thead>
+       <tbody id="personas-table">
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </section>
+   <section class="page" id="page-procesos">
+    <div class="section-heading">
+     <div>
+      <p class="eyebrow">
+       PLANIFICACI&Oacute;N
+      </p>
+      <h2>
+       Procesos electorales
+      </h2>
+      <p class="muted">
+       Crea elecciones, define fechas y administra sus estados.
+      </p>
+     </div>
+    </div>
+    <form class="form-card" id="proceso-form">
+     <input id="proceso-id" type="hidden"/>
+     <h3 id="proceso-form-title">
+      Crear proceso electoral
+     </h3>
+     <div class="form-grid">
+      <label>
+       Nombre del proceso
+       <input id="proceso-nombre" required=""/>
+      </label>
+      <label>
+       Periodo de representaci&oacute;n
+       <input id="proceso-periodo" placeholder="Ej. 2027-I" required=""/>
+      </label>
+      <label class="span-2">
+       Objetivo
+       <textarea id="proceso-objetivo" required="" rows="2"></textarea>
+      </label>
+      <label>
+       Fecha de elecci&oacute;n
+       <input id="proceso-fecha" required="" type="date"/>
+      </label>
+      <label>
+       Hora de inicio
+       <input id="proceso-inicio" required="" type="time"/>
+      </label>
+      <label>
+       Hora de fin
+       <input id="proceso-fin" required="" type="time"/>
+      </label>
+     </div>
+     <div class="form-actions">
+      <button class="btn btn-primary">
+       Guardar proceso
+      </button>
+      <button class="btn btn-secondary" id="proceso-cancel" type="button">
+       Limpiar
+      </button>
+     </div>
+    </form>
+    <div class="process-grid" id="process-list">
+    </div>
+   </section>
+   <section class="page" id="page-equipos">
+    <div class="section-heading">
+     <div>
+      <p class="eyebrow">
+       CANDIDATURAS
+      </p>
+      <h2>
+       Equipos y propuestas
+      </h2>
+      <p class="muted">
+       Cada proceso admite hasta cinco equipos. Cada equipo necesita al menos tres propuestas.
+      </p>
+     </div>
+    </div>
+    <div class="two-columns">
+     <form class="form-card" id="candidato-form">
+      <h3>
+       Registrar equipo candidato
+      </h3>
+      <label>
+       Proceso
+       <select id="cand-proceso" required="">
+       </select>
+      </label>
+      <label>
+       Nombre del equipo
+       <input id="cand-nombre" required=""/>
+      </label>
+      <label>
+       Eslogan
+       <input id="cand-slogan" required=""/>
+      </label>
+      <button class="btn btn-primary">
+       Registrar equipo
+      </button>
+     </form>
+     <form class="form-card" id="propuesta-form">
+      <h3>
+       Agregar propuesta
+      </h3>
+      <label>
+       Equipo candidato
+       <select id="prop-candidato" required="">
+       </select>
+      </label>
+      <label>
+       Descripci&oacute;n
+       <textarea id="prop-descripcion" required="" rows="3"></textarea>
+      </label>
+      <button class="btn btn-primary">
+       Agregar propuesta
+      </button>
+     </form>
+    </div>
+    <div class="table-card">
+     <div class="table-title">
+      <h3>
+       Equipos registrados
+      </h3>
+     </div>
+     <div class="table-wrap">
+      <table>
+       <thead>
+        <tr>
+         <th>
+          Proceso
+         </th>
+         <th>
+          Equipo
+         </th>
+         <th>
+          Eslogan
+         </th>
+         <th>
+          Propuestas
+         </th>
+        </tr>
+       </thead>
+       <tbody id="candidatos-table">
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </section>
+   <section class="page" id="page-votar">
+    <div class="vote-intro">
+     <p class="eyebrow light">
+      TU VOZ CUENTA
+     </p>
+     <h2>
+      Emite tu voto
+     </h2>
+     <p>
+      Identif&iacute;cate con tu DNI, selecciona un equipo y confirma tu elecci&oacute;n.
+     </p>
+    </div>
+    <form class="form-card narrow" id="validate-voter">
+     <h3>
+      1. Validar identidad
+     </h3>
+     <label>
+      Proceso electoral
+      <select id="vote-proceso" required="">
+      </select>
+     </label>
+     <label>
+      DNI del trabajador
+      <input id="vote-dni" maxlength="8" pattern="[0-9]{8}" placeholder="Ingresa tus 8 d&iacute;gitos" required=""/>
+     </label>
+     <button class="btn btn-primary">
+      Validar DNI
+     </button>
+     <p class="muted" id="voter-message">
+     </p>
+    </form>
+    <div class="form-card hidden" id="vote-step">
+     <h3>
+      2. Selecciona tu equipo
+     </h3>
+     <p class="muted" id="voter-name">
+     </p>
+     <div class="candidate-grid" id="vote-candidates">
+     </div>
+     <button class="btn btn-primary" disabled="" id="confirm-vote">
+      Confirmar mi voto
+     </button>
+    </div>
+   </section>
+   <section class="page" id="page-resultados">
+    <div class="section-heading">
+     <div>
+      <p class="eyebrow">
+       TRANSPARENCIA
+      </p>
+      <h2>
+       Resultados electorales
+      </h2>
+      <p class="muted">
+       Consulta los votos obtenidos por cada equipo.
+      </p>
+     </div>
+     <button class="btn btn-secondary" id="refresh-results">
+      Actualizar
+     </button>
+    </div>
+    <label class="filter-label">
+     Seleccionar proceso
+     <select id="results-process">
+     </select>
+    </label>
+    <div class="stats" id="results-summary">
+    </div>
+    <div class="results-list" id="results-list">
+    </div>
+   </section>
+   <footer>
+    &copy; 2026 GRUPOJAVAL &middot; Sistema de elecciones internas
+   </footer>
+  </main>
+  <script src="/js/app.js">
+  </script>
+ </body>
+</html>
+
